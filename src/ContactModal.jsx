@@ -149,6 +149,9 @@ function ContactModal({ isOpen, onClose }) {
         body: JSON.stringify(submissionData),
       });
 
+      if (typeof window !== "undefined" && typeof window.fbq === "function") {
+        window.fbq("track", "Lead");
+      }
       setIsSubmitted(true);
     } catch (error) {
       console.error("Submission error:", error);
