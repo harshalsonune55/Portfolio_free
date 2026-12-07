@@ -15,6 +15,7 @@ import {
 } from "react-router-dom";
 
 import BlogArticle from "./BlogArticle";
+import PrivacyPolicy from "./PrivacyPolicy";
 
 const validatePhone = (phone) => {
   if (!phone.trim()) return true;
@@ -294,6 +295,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Portfolio />} />
         <Route path="/blog/:slug" element={<BlogArticle />} />
+        <Route path="/privacy-policy" element={<PrivacyPolicy />} />
       </Routes>
     </BrowserRouter>
   );

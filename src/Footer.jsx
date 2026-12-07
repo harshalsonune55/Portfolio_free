@@ -1,5 +1,6 @@
 
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
 import ContactModal from "./ContactModal";
 import "./App.css";
 
@@ -74,6 +75,7 @@ function Footer({ onContactClick }) {
               <a href="#blog">Blog</a>
               <a href="#faq">FAQ</a>
               <a href="#contact">Contact</a>
+              <Link to="/privacy-policy">Privacy Policy</Link>
             </div>
 
             {/* Connect */}
