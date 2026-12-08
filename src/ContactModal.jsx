@@ -1,6 +1,7 @@
 
 import React, { useEffect, useState } from "react";
 import "./App.css";
+import { trackMetaEvent } from "./metaPixel";
 
 const SCRIPT_URL =
   "https://script.google.com/macros/s/AKfycbz2Rt6PG5jYtZnCiimL78titNqvBr2Vn1C0gog3pHfa-CCWwHt6puSznl08_PqbfRj2/exec";
@@ -24,6 +25,8 @@ function ContactModal({ isOpen, onClose }) {
 
   useEffect(() => {
     if (!isOpen) return;
+
+    trackMetaEvent("Contact");
 
     const handleEscape = (e) => {
       if (e.key === "Escape" && !isSubmitting) onClose();
@@ -149,9 +152,9 @@ function ContactModal({ isOpen, onClose }) {
         body: JSON.stringify(submissionData),
       });
 
-      if (typeof window !== "undefined" && typeof window.fbq === "function") {
-        window.fbq("track", "Lead");
-      }
+      trackMetaEvent("Lead", {
+        content_name: formData.projectType || "Project Inquiry",
+      });
       setIsSubmitted(true);
     } catch (error) {
       console.error("Submission error:", error);

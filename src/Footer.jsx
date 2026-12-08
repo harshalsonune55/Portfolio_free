@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import ContactModal from "./ContactModal";
 import "./App.css";
+import { trackMetaEvent } from "./metaPixel";
 
 function Footer({ onContactClick }) {
     const [isModalOpen, setIsModalOpen] = useState(false);
@@ -53,7 +54,11 @@ function Footer({ onContactClick }) {
         {/* Right Side */}
         <div className="footer-right">
 
-          <a href={`mailto:${email}`} className="footer-email">
+          <a
+            href={`mailto:${email}`}
+            className="footer-email"
+            onClick={() => trackMetaEvent("Contact")}
+          >
             {email} <span><i className="fa-solid fa-link"></i></span>
           </a>
 
@@ -81,7 +86,12 @@ function Footer({ onContactClick }) {
             {/* Connect */}
             <div className="footer-column">
               <span className="footer-label">Connect</span>
-              <a href={`mailto:${email}`}>Email Me <i className="fa-solid fa-link"></i></a>
+              <a
+                href={`mailto:${email}`}
+                onClick={() => trackMetaEvent("Contact")}
+              >
+                Email Me <i className="fa-solid fa-link"></i>
+              </a>
               <a href={links.github} target="_blank" rel="noopener noreferrer">GitHub <i className="fa-solid fa-link"></i></a>
               <a href={links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <i className="fa-solid fa-link"></i></a>
               <a href={links.x} target="_blank" rel="noopener noreferrer">X (Twitter) <i className="fa-solid fa-link"></i></a>

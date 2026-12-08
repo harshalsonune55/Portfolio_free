@@ -1,7 +1,6 @@
 
-import React, { useEffect } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import "./App.css";
-import { useState } from "react";
 import ContactModal from "./ContactModal";
 import Reviews from "./Reviews.jsx";
 import FAQ from "./FAQ.jsx";
@@ -11,11 +10,13 @@ import ScrambleText from "./ScrambleText";
 import {
   BrowserRouter,
   Routes,
-  Route
+  Route,
+  useLocation
 } from "react-router-dom";
 
 import BlogArticle from "./BlogArticle";
 import PrivacyPolicy from "./PrivacyPolicy";
+import { trackMetaEvent } from "./metaPixel";
 
 const validatePhone = (phone) => {
   if (!phone.trim()) return true;
@@ -289,9 +290,25 @@ code, creativity, and innovation.]`}
     </main>
   );
 }
+function RoutePixelTracker() {
+  const location = useLocation();
+  const isInitialMount = useRef(true);
+
+  useEffect(() => {
+    if (isInitialMount.current) {
+      isInitialMount.current = false;
+      return;
+    }
+    trackMetaEvent("PageView");
+  }, [location.pathname, location.search]);
+
+  return null;
+}
+
 function App() {
   return (
     <BrowserRouter>
+      <RoutePixelTracker />
       <Routes>
         <Route path="/" element={<Portfolio />} />
         <Route path="/blog/:slug" element={<BlogArticle />} />

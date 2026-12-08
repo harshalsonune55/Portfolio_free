@@ -1,7 +1,8 @@
 
-import React from "react";
+import React, { useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import "./App.css";
+import { trackMetaEvent } from "./metaPixel";
 
 
 const articleData = {
@@ -327,6 +328,15 @@ const articleData = {
 function BlogArticle() {
   const { slug } = useParams();
   const article = articleData[slug];
+
+  useEffect(() => {
+    if (article) {
+      trackMetaEvent("ViewContent", {
+        content_name: article.title,
+        content_category: article.category,
+      });
+    }
+  }, [article]);
 
   if (!article) {
     return (
